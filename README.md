@@ -4,9 +4,9 @@
 real physical size.**
 
 Put the computers side by side, move the pointer off the edge of one screen and it appears on the other computer,
-exactly where that screen sits on your desk. Typing follows the pointer, and text you copy on one computer can be
-pasted on the other. It works in both directions: the PC's mouse can drive the Mac, and the Mac's trackpad can drive
-the PC.
+exactly where that screen sits on your desk. Typing follows the pointer, and text and images you copy on one computer
+can be pasted on the other. It works in both directions: the PC's mouse can drive the Mac, and the Mac's trackpad can
+drive the PC.
 
 This repository publishes MouseBridge's releases: the installers, their checksums and the update information that
 MouseBridge checks. **You don't need a GitHub account** to download anything here.
@@ -117,12 +117,20 @@ Keep the key private: anyone on your network who knows it could control your com
 
 The **Arrangement** page shows every screen of every connected computer at its real physical size. Drag the screens
 until the picture matches your desk: the pointer crosses where two screens touch (the highlighted line), at the
-physically matching point. If a screen shows an *estimated size*, select it and type its diagonal in inches.
+physically matching point. If a screen shows an *estimated size*, select it and type its diagonal in inches. Every
+screen's tile shows its number: the screens of all your computers are numbered from left to right as arranged, for the
+shortcuts below.
 
 | Windows keyboard | Mac keyboard | What it does |
 |---|---|---|
 | **Ctrl+Alt+Shift+Esc** | **Control+Option+Shift+Esc** | Brings the pointer back to the computer whose keyboard you are using. |
 | **Ctrl+Alt+Shift+L** | **Control+Option+Shift+L** | Locks the pointer to the computer it is on, or unlocks it. |
+| **Ctrl+Alt+Shift+1…9** | **Control+Option+Shift+1…9** | Moves the pointer and the keyboard to screen 1 to 9, as numbered on the *Arrangement* page. |
+| **Ctrl+Alt+Shift+0** | **Control+Option+Shift+0** | Moves the pointer and the keyboard to the next computer, from left to right, and from the last one back to the first. |
+
+*Settings > Shortcuts* changes these; there the last two can also be switched off. How the pointer switches at the
+edges (only while you hold a key, or only with these shortcuts) is set on each computer in *Settings > Switching
+between computers*.
 
 ## Updating
 
@@ -186,8 +194,9 @@ away. In MouseBridge the same button is at the end of *Help* and in the tray / m
   control of your computers, not their names. On a network you don't trust, use a neutral computer name, or turn
   discovery off and add your computers by address.
 - Your computers prove to each other that they know the shared security key before they exchange any input, copied
-  text or screen layout, and all of that is encrypted. Copies that their app marks as private, such as passwords from a
-  password manager, are never sent to the other computer.
+  text and images or screen layout, and all of that is encrypted. Copies that their app marks as private, such as
+  passwords from a password manager, are never sent to the other computer. *Share images and screenshots* in
+  *Settings > Sharing* keeps a computer's images on it.
 - The only thing MouseBridge fetches from the internet is the update information of this repository, about once a day
   (and when you choose **Check for updates** or **Update now**). It is a plain download from github.com that names only
   MouseBridge and its version (`User-Agent: MouseBridge/<version>`): no account, computer name or other identifier.
@@ -200,7 +209,20 @@ away. In MouseBridge the same button is at the end of *Help* and in the tray / m
 ## Help
 
 - **Pointer stuck on the other computer?** Press **Ctrl+Alt+Shift+Esc** (Windows keyboard) or
-  **Control+Option+Shift+Esc** (Mac keyboard).
+  **Control+Option+Shift+Esc** (Mac keyboard). Where *Settings > Switching between computers* asks for a key or a
+  shortcut, pushing against an edge for 1.5 seconds (or the switch delay, if longer) still switches.
+- **An image doesn't arrive on the other computer?** Both computers need MouseBridge 1.3, with *Share images and
+  screenshots* on in *Settings > Sharing* (on by default). A copy that holds text is shared as text, and images go up
+  to 32 MB as PNG, so a large photo stays on its computer: copy a smaller version. On a Mac, an image copied only as
+  TIFF stays on the Mac: take a screenshot of it, or copy a PNG or JPEG version. Point at the MouseBridge icon: it
+  says why (on Windows, drag the icon from the ^ area onto the taskbar to keep it in view).
+- **A Go to shortcut does nothing?** Point at the MouseBridge icon within a few seconds: it says why. The numbers are
+  those on the *Arrangement* page, and *Settings > Shortcuts* has the shortcuts.
+- **The pointer doesn't switch at an edge?** The computer the pointer is on decides how it leaves its screens, in its
+  *Settings > Switching between computers*.
+- **The other computer didn't lock with this one?** Turn on *Lock this screen when I lock one of my other computers*
+  in *Settings > Sharing* on the computer that should follow (a Mac also needs the Accessibility permission); the row
+  on the computer you lock says which computers follow it. MouseBridge never unlocks a computer.
 - **A key does something else on the other computer?** Choose what your keyboard's keys do there in
   *Settings > Keyboard*, on the computer whose keyboard you type on. It changes single keys, not whole shortcuts.
 - **Computers do not see each other?** Both must use the same security key and the same network. Allow MouseBridge in
@@ -218,4 +240,5 @@ away. In MouseBridge the same button is at the end of *Help* and in the tray / m
   When an update fails on the Mac, the installer's own log is kept in
   `~/Library/Application Support/MouseBridge/logs/update-<time>.log`, and the message names it.
   A log names your computers and their network addresses, your monitors and your Windows user folder, and it records
-  when you switched computers or locked the screen: share it only privately, never on a public page.
+  when you switched computers or locked the screen, and when a copy went to another computer (text or an image, and
+  an image's size): share it only privately, never on a public page.
