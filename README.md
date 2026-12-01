@@ -235,10 +235,14 @@ away. In MouseBridge the same button is at the end of *Help* and in the tray / m
   install it as described above. On Windows, choose **Yes** when Windows asks for permission to install an update for
   all users. On the Mac, *"MouseBridge can't replace itself"* means macOS's *App Management* protection refused: allow
   MouseBridge in *System Settings > Privacy & Security > App Management*, or install the update by hand.
+- **The pointer stops for a moment, then jumps, as it arrives on the other computer?** That computer's Wi-Fi was
+  probably asleep. Since 1.3.1 MouseBridge wakes it as your pointer heads for its edge, when the computer whose mouse
+  you use has 1.3.1 or later; a network cable on the other computer removes the cause.
 - **Logs:** `%LOCALAPPDATA%\MouseBridge\mousebridge.log` on Windows,
   `~/Library/Application Support/MouseBridge/mousebridge.log` on the Mac. Lines about updates start with `Updates:`.
   When an update fails on the Mac, the installer's own log is kept in
   `~/Library/Application Support/MouseBridge/logs/update-<time>.log`, and the message names it.
   A log names your computers and their network addresses, your monitors and your Windows user folder, and it records
-  when you switched computers or locked the screen, and when a copy went to another computer (text or an image, and
-  an image's size): share it only privately, never on a public page.
+  when you switched computers or locked the screen, when a copy went to another computer (text or an image, and an
+  image's size), and how long the first movements took to reach another computer after a quiet stretch (times and
+  counts only): share it only privately, never on a public page.
