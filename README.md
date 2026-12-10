@@ -82,10 +82,17 @@ never update to them.
    - **macOS 14 and older:** Control-click (or right-click) the file, choose **Open**, then **Open**.
 
    A Terminal window shows the installer's progress. It quits an older MouseBridge, copies the new one to
-   **Applications**, signs it for your Mac, starts it and opens the Accessibility settings.
-3. **Accessibility — required.** In *System Settings > Privacy & Security > Accessibility*, switch **MouseBridge** on.
-   If it is not in the list, click **+**, choose **Applications > MouseBridge** and switch it on. Without this
-   permission MouseBridge can neither follow nor move the pointer.
+   **Applications**, signs it for your Mac, starts it and opens System Settings for its permission.
+3. **MouseBridge's permission — required.** Its setting is in *System Settings > Privacy & Security*, under a name that
+   depends on your version of macOS (**Apple menu > About This Mac**):
+   - **macOS 26 and older:** in *System Settings > Privacy & Security > Accessibility*, switch **MouseBridge** on. If it
+     is not in the list, click **+**, choose **Applications > MouseBridge** and switch it on.
+   - **macOS 27.0 to 27.2:** the same, in *System Settings > Privacy & Security > Device Control and Data Access*.
+   - **macOS 27.3 and later:** in *System Settings > Privacy & Security > System & App Protection Override*, click
+     **+**, choose **Applications > MouseBridge** and follow Apple's steps: <https://support.apple.com/en-us/149699>.
+
+   Without this permission MouseBridge can neither follow nor move the pointer. On macOS 27, System Settings may not
+   open at the setting itself: go to *Privacy & Security* and find it by its name.
 4. **Local Network — required on macOS 15 and newer.** When macOS asks *"Allow MouseBridge to find devices on local
    networks?"*, click **Allow**.
 
@@ -140,9 +147,12 @@ says so in its window and adds **Update to *version*…** to its tray / menu bar
 until you choose **Update now** (or that menu item). MouseBridge then downloads the update, checks its signature and
 checksum, closes for a moment, installs it and starts again. Your settings and paired computers are kept.
 
-- **On the Mac,** macOS ties the Accessibility permission to the exact app version. After an update, switch
-  **MouseBridge** on again in *System Settings > Privacy & Security > Accessibility*. Until then MouseBridge can't
-  control that Mac, so do it with the Mac's own keyboard and mouse or trackpad.
+- **On the Mac,** macOS ties MouseBridge's permission to the exact app version, so every update switches it off.
+  After an update, switch **MouseBridge** on again in its setting, named for your macOS as under
+  [Install on the Mac](#install-on-the-mac) (on macOS 27.3 and later, add it with **+** and follow Apple's steps).
+  Until then MouseBridge can't control that Mac, so do it with the Mac's own keyboard and mouse or trackpad. A
+  permission request at any other time than right after an update is a warning sign: see [Privacy](#privacy).
+  Neither a request nor its absence proves an update genuine, though.
 - **Update all your computers.** Keep MouseBridge at the same version on the PC and the Mac: after updating one, update
   the other too.
 - **MouseBridge 1.0** does not update itself: download the new version and install it over the old one as described
@@ -182,8 +192,8 @@ pyjkKlzV6ry+AC47S3nbXhs/dDmv0qBJdQKH46bkpov/oJUB/CwEJcIrYg==
 MouseBridge is free, with nothing locked: no ads, no account and no tracking. It is made by one person. If it's useful
 to you, you can support it on Ko-fi: **<https://ko-fi.com/mousebridge>** (a one-time payment in US dollars, through
 PayPal, no Ko-fi account needed; suggested $5). Support pays for code signing first, so installing MouseBridge shows
-fewer warnings and the Mac keeps its permissions after updates. Paying unlocks nothing, and not paying takes nothing
-away. In MouseBridge the same button is at the end of *Help* and in the tray / menu bar menu.
+fewer warnings. Paying unlocks nothing, and not paying takes nothing away. In MouseBridge the same button is at the
+end of *Help* and in the tray / menu bar menu.
 
 ## Privacy
 
@@ -203,10 +213,29 @@ away. In MouseBridge the same button is at the end of *Help* and in the tray / m
   As with any download, GitHub sees your IP address. It never signs in to a proxy server, so no proxy learns your
   Windows sign-in from it. Automatic checks can be switched off in **Settings > Updates**.
 - There is no telemetry. The log files never contain typed keys or clipboard contents.
+- On the Mac, MouseBridge starts through a small launcher of its own (since 1.4), which removes the .NET runtime's
+  variables and switches .NET's diagnostics port off before MouseBridge runs, so other programs can no longer slip code
+  into MouseBridge through .NET's start-up settings or its diagnostics port to borrow its permission.
+- Programs that run as you can still change MouseBridge's files on the Mac, or a copy of them, or read its settings and
+  security key, and so use its permission or drive the Mac. A key read that way works until you make a new one,
+  whatever the updates. A permission request at any other time than right after an update is a warning sign, as is a
+  program you don't trust that ran as you on the Mac or a paired computer: remove any program you don't trust, install
+  MouseBridge again on the Mac from this repository's latest release (its installer replaces the whole app and keeps
+  your settings), then click **New key…** on the *Computers* page and enter the new key on your other computers. On
+  macOS 27.3 and later, if you set an app to *Ask First*, macOS asks before MouseBridge controls it: that question is
+  expected while you control the Mac from your other computer, or when the Mac follows a lock from it, and a warning
+  sign otherwise.
 - The support page opens only when you choose **Support MouseBridge**; MouseBridge sends Ko-fi nothing, and the count
   behind its occasional support note never leaves your computer.
 
 ## Help
+
+**A question, an idea or a problem?** Ask in this repository's
+[Discussions](https://github.com/Audacity01/mousebridge-releases/discussions). **A security problem?** Report it
+privately: this repository's **Security** tab › **Report a vulnerability** (see
+[SECURITY.md](https://github.com/Audacity01/mousebridge-releases/security/policy)). When you report a problem,
+*Copy diagnostics* in MouseBridge's *Help* copies what helps, with your user folder left out and computer ids
+shortened.
 
 - **Pointer stuck on the other computer?** Press **Ctrl+Alt+Shift+Esc** (Windows keyboard) or
   **Control+Option+Shift+Esc** (Mac keyboard). Where *Settings > Switching between computers* asks for a key or a
@@ -221,16 +250,25 @@ away. In MouseBridge the same button is at the end of *Help* and in the tray / m
 - **The pointer doesn't switch at an edge?** The computer the pointer is on decides how it leaves its screens, in its
   *Settings > Switching between computers*.
 - **The other computer didn't lock with this one?** Turn on *Lock this screen when I lock one of my other computers*
-  in *Settings > Sharing* on the computer that should follow (a Mac also needs the Accessibility permission); the row
+  in *Settings > Sharing* on the computer that should follow (a Mac also needs MouseBridge's permission); the row
   on the computer you lock says which computers follow it. MouseBridge never unlocks a computer.
 - **A key does something else on the other computer?** Choose what your keyboard's keys do there in
   *Settings > Keyboard*, on the computer whose keyboard you type on. It changes single keys, not whole shortcuts.
+- **Editing text on the Mac from the PC's keyboard?** With *Ctrl acts as Command* (the default), Alt+Left/Right moves
+  by word and Alt+Backspace deletes a word; Ctrl+Left/Right goes to the start or end of the line; Ctrl+Backspace
+  deletes to the start of the line in most text fields, and in Finder moves the selected file to the Trash.
 - **Computers do not see each other?** Both must use the same security key and the same network. Allow MouseBridge in
   the Windows Firewall and in the Mac's *Local Network* settings, or use **Add a computer by address** on the
   *Computers* page.
-- **Mac says it needs Accessibility although it is on?** Remove MouseBridge from the list with **−** and add it again
+- **Mac says it needs its permission although it is on?** Remove MouseBridge from the list with **−** and add it again
   with **+**. If that does not help, quit MouseBridge and run `tccutil reset PostEvent com.mousebridge.app` and
   `tccutil reset Accessibility com.mousebridge.app` in Terminal, then open it again and switch it on.
+- **Where is the permission on macOS 27?** macOS 27 renamed its setting: *Device Control and Data Access* on macOS 27.0
+  to 27.2, and from macOS 27.3 *System & App Protection Override*, where you click **+**, choose MouseBridge and follow
+  Apple's steps (<https://support.apple.com/en-us/149699>); *Accessibility* is its name on macOS 26 and older. On macOS
+  27, System Settings may not open at the setting itself: go to *Privacy & Security* and find it by its name.
+- **The Mac asks for MouseBridge's permission although you haven't just updated?** That is a warning sign: see
+  [Privacy](#privacy).
 - **An update failed?** The version you have keeps running. Choose **Try again**, or download the new version here and
   install it as described above. On Windows, choose **Yes** when Windows asks for permission to install an update for
   all users. On the Mac, *"MouseBridge can't replace itself"* means macOS's *App Management* protection refused: allow
